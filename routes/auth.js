@@ -1,11 +1,11 @@
-const express  = require("express");
-const bcrypt   = require("bcryptjs");
-const jwt      = require("jsonwebtoken");
-const db       = require("../db");
+const express = require("express");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
+const db = require("../db");
 
 const router = express.Router();
 
-// POST /api/auth/register
+// register a new user
 router.post("/register", async (req, res) => {
   const { username, password } = req.body;
 
@@ -32,7 +32,7 @@ router.post("/register", async (req, res) => {
   res.status(201).json({ message: "registered successfully" });
 });
 
-// POST /api/auth/login
+// login user and return jwt token
 router.post("/login", async (req, res) => {
   const { username, password } = req.body;
 

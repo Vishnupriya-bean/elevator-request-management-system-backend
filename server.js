@@ -1,14 +1,14 @@
 require("dotenv").config();
 
 const express = require("express");
-const cors    = require("cors");
-const db      = require("./db");
+const cors = require("cors");
+const db = require("./db");
 
-const authRoutes     = require("./routes/auth");
+const authRoutes = require("./routes/auth");
 const elevatorRoutes = require("./routes/elevator");
 
-const app  = express();
-const PORT = process.env.PORT || 5000;
+const app = express();
+const PORT = process.env.PORT || 5003;
 
 app.use(cors({
   origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
@@ -22,7 +22,7 @@ app.use((req, _res, next) => {
   next();
 });
 
-app.use("/api/auth",     authRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/elevator", elevatorRoutes);
 
 app.get("/api/health", (_req, res) => {

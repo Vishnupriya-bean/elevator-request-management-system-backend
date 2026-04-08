@@ -11,7 +11,7 @@ function verifyToken(req, res, next) {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded; // { id, username }
+    req.user = decoded; // { id, username } attached to request
     next();
   } catch {
     return res.status(401).json({ error: "invalid or expired token" });
