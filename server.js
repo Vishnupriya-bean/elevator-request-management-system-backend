@@ -10,12 +10,14 @@ const elevatorRoutes = require("./routes/elevator");
 const app = express();
 const PORT = process.env.PORT || 5003;
 
-const ALLOWED_ORIGINS = process.env.CLIENT_ORIGIN
-  ? process.env.CLIENT_ORIGIN.split(",").map((o) => o.trim())
-  : [
-      "http://localhost:5173",
-      "https://elevator-request-management-system.vercel.app",
-    ];
+const ALLOWED_ORIGINS = (process.env.CLIENT_ORIGIN || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean)
+  .concat(
+    "http://localhost:5173",
+    "https://elevator-request-management-system.vercel.app"
+  );
 
 app.use(cors({
   origin: (origin, cb) => {
