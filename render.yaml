@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: elevator-backend
+    runtime: node
+    region: oregon
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false   # set this to your Vercel URL after deploying frontend
